@@ -158,7 +158,7 @@ same scale in both modules. Give it explicitly to override a wrong detection.
 
 By default the module loads every pixel of the computational region. It does
 that with *r3.to.rast*, one 2D raster per band, which reads the whole scene
-once per band. Measured on the C2RD Pourrieres drone mosaic (8471x7284x408):
+once per band. Measured on the expeSiteAlpha Pourrieres drone mosaic (8471x7284x408):
 a single band slice takes 10-15 s, and loading the cube through all 408 of
 them took 1 h 24 min -- at a 0.3 m region, already decimated tenfold,
 because at the native 0.03 m grid the loaded cube would be 61.7 M pixels x
@@ -632,15 +632,15 @@ artifact in the first place.
 
 ### Example 6: sample a large drone cube instead of loading it
 
-The C2RD Pourrieres mosaic is 8471x7284x408 at 0.03 m; the whole-region path
+The expeSiteAlpha Pourrieres mosaic is 8471x7284x408 at 0.03 m; the whole-region path
 measured 1 h 24 min of band extraction even at a decimated 0.3 m region, and
 would need about 100 GB of memory at the native one. Sampling 50000 whole
 spectra reads the same cube at full resolution in 367 s:
 
 ```sh
 g.region raster_3d=mosaic_final
-i.hyper.endmembers input=mosaic_final output=c2rd_endmembers \
-    output_file=c2rd_endmembers.csv n_endmembers=20 \
+i.hyper.endmembers input=mosaic_final output=expeSiteAlpha_endmembers \
+    output_file=expeSiteAlpha_endmembers.csv n_endmembers=20 \
     extraction_method=NFINDR sample_size=50000 random_seed=42 \
     max_invalid_fraction=0.005 reflectance_scale=10000 \
     spec_server=http://127.0.0.1:8977 spec_top_n=5 -i -b
@@ -667,7 +667,7 @@ straight into **homogeneity** so that each endmember carries it:
 ```sh
 i.variance.opencl input_3d=mosaic_final method=sam_mean size=5 \
     output=mosaic_sam5
-i.hyper.endmembers input=mosaic_final output=c2rd_endmembers \
+i.hyper.endmembers input=mosaic_final output=expeSiteAlpha_endmembers \
     n_endmembers=20 sample_size=50000 random_seed=42 \
     reflectance_scale=10000 homogeneity=mosaic_sam5
 ```

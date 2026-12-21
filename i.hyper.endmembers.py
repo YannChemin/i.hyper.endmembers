@@ -350,7 +350,7 @@ def _detect_reflectance_scale(raster3d: str) -> float:
     max_invalid_fraction test asks whether a band's values lie in 0.0-1.0,
     and the identification query written for i.hyper.speclookup drops every
     value outside that range. Surface-reflectance products commonly ship
-    scaled by 1000 or 10000 (the C2RD Pourrieres PARGE/ATCOR mosaic has a
+    scaled by 1000 or 10000 (the expeSiteAlpha Pourrieres PARGE/ATCOR mosaic has a
     true range of -975 to 14981), against which both tests reject the whole
     cube. The scale is read from the cube's own range and reported, so a
     wrong guess is visible rather than silent.
@@ -402,7 +402,7 @@ def sample_cube(raster3d: str, bands: list[dict], n_sample: int, rng,
     """Read whole spectra at n_sample random pixels with r3.what.
 
     The whole-region loader above materialises a 2D raster per band, so it
-    reads the entire scene once per band: on the C2RD Pourrieres mosaic
+    reads the entire scene once per band: on the expeSiteAlpha Pourrieres mosaic
     (8471x7284x408) that measured 10-15 s per band and 1 h 24 min for the
     cube, at a 0.3 m region decimated tenfold from the native grid. r3.what
     reads only the voxels asked for, and 50000 whole spectra at the native
